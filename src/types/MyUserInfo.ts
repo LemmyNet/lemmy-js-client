@@ -7,6 +7,7 @@ import type { LanguageId } from "./LanguageId";
 import type { LocalUserView } from "./LocalUserView";
 import type { MultiCommunityView } from "./MultiCommunityView";
 import type { Person } from "./Person";
+import type { SensitiveString } from "./SensitiveString";
 
 /**
  * Your user info.
@@ -22,4 +23,8 @@ export type MyUserInfo = {
   person_blocks: Array<Person>;
   keyword_blocks: Array<string>;
   discussion_languages: Array<LanguageId>;
+  /**
+   * JWT for authenticated RSS feeds (readonly)
+   */
+  my_feed_token: SensitiveString;
 };
