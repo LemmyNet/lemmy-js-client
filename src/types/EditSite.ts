@@ -123,6 +123,14 @@ export type EditSite = {
   rate_limit_import_user_settings_max_requests?: number;
   rate_limit_import_user_settings_interval_seconds?: number;
   /**
+   * Verification email requests per IP or IPv6 /64 subnet. Zero disables requests.
+   */
+  rate_limit_resend_verification_email_max_requests?: number;
+  /**
+   * Verification email request window in seconds.
+   */
+  rate_limit_resend_verification_email_interval_seconds?: number;
+  /**
    * Whether to enable federation.
    */
   federation_enabled?: boolean;

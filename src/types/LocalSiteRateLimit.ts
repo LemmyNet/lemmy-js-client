@@ -22,4 +22,6 @@ export type LocalSiteRateLimit = {
   updated_at?: string;
   import_user_settings_max_requests: number;
   import_user_settings_interval_seconds: number;
+  resend_verification_email_max_requests: number;
+  resend_verification_email_interval_seconds: number;
 };
