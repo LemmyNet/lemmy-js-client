@@ -5,7 +5,6 @@ import type { ListingType } from "./ListingType";
 import type { LowBandwidthMode } from "./LowBandwidthMode";
 import type { PostListingMode } from "./PostListingMode";
 import type { PostSortType } from "./PostSortType";
-import type { SensitiveString } from "./SensitiveString";
 import type { VoteShow } from "./VoteShow";
 
 /**
@@ -56,10 +55,6 @@ export type SaveUserSettings = {
    * Your display name, which can contain strange characters, and does not need to be unique.
    */
   display_name?: string;
-  /**
-   * Your email.
-   */
-  email?: SensitiveString;
   /**
    * Your bio / info, in markdown.
    */

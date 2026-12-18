@@ -5,9 +5,19 @@ import type { SensitiveString } from "./SensitiveString";
  * Changes your account password.
  */
 export type ChangePassword = {
-  new_password: SensitiveString;
-  new_password_verify: SensitiveString;
+  /**
+   * Your current password. Empty for oauth-only users.
+   */
   old_password: SensitiveString;
+  new_password: SensitiveString;
+  /**
+   * Password must match password_verify to be valid.
+   */
+  new_password_verify: SensitiveString;
+  /**
+   * A two-factor token, required if 2FA is enabled.
+   */
+  totp_2fa_token?: string;
   /**
    * If this is true the login is valid forever, otherwise it expires after one week.
    */
