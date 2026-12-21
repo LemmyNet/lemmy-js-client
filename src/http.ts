@@ -121,6 +121,7 @@ import { LockComment } from "./types/LockComment";
 import { Login } from "./types/Login";
 import { LoginResponse } from "./types/LoginResponse";
 import { MarkPostAsRead } from "./types/MarkPostAsRead";
+import { ChangeEmail } from "./types/ChangeEmail";
 import { ChangePasswordAfterReset } from "./types/ChangePasswordAfterReset";
 import { ResetPassword } from "./types/ResetPassword";
 import { PostReportResponse } from "./types/PostReportResponse";
@@ -1897,7 +1898,7 @@ export class LemmyHttp extends LemmyController {
    * @summary Reset your password.
    */
   @Security("bearerAuth")
-  @Post("/account/auth/password_reset")
+  @Post("/account/auth/password/reset")
   @Tags("Account")
   async resetPassword(
     @Body() form: ResetPassword,
@@ -1905,7 +1906,7 @@ export class LemmyHttp extends LemmyController {
   ) {
     return this.wrapper<ResetPassword, SuccessResponse>(
       HttpType.Post,
-      "/account/auth/password_reset",
+      "/account/auth/password/reset",
       form,
       options,
     );
@@ -1915,7 +1916,7 @@ export class LemmyHttp extends LemmyController {
    * @summary Change your password from an email / token based reset.
    */
   @Security("bearerAuth")
-  @Post("/account/auth/password_change")
+  @Post("/account/auth/password/change_after_reset")
   @Tags("Account")
   async changePasswordAfterReset(
     @Body() form: ChangePasswordAfterReset,
@@ -1923,7 +1924,7 @@ export class LemmyHttp extends LemmyController {
   ) {
     return this.wrapper<ChangePasswordAfterReset, SuccessResponse>(
       HttpType.Post,
-      "/account/auth/password_change",
+      "/account/auth/password/change_after_reset",
       form,
       options,
     );
@@ -1984,7 +1985,7 @@ export class LemmyHttp extends LemmyController {
    * @summary Change your user password.
    */
   @Security("bearerAuth")
-  @Put("/account/auth/change_password")
+  @Put("/account/auth/password/change")
   @Tags("Account")
   async changePassword(
     @Body() form: ChangePassword,
@@ -1992,7 +1993,25 @@ export class LemmyHttp extends LemmyController {
   ) {
     return this.wrapper<ChangePassword, LoginResponse>(
       HttpType.Put,
-      "/account/auth/change_password",
+      "/account/auth/password/change",
+      form,
+      options,
+    );
+  }
+
+  /**
+   * @summary Change your account email.
+   */
+  @Security("bearerAuth")
+  @Put("/account/auth/email/change")
+  @Tags("Account")
+  async changeEmail(
+    @Body() form: ChangeEmail,
+    @Inject() options?: RequestOptions,
+  ) {
+    return this.wrapper<ChangeEmail, SuccessResponse>(
+      HttpType.Put,
+      "/account/auth/email/change",
       form,
       options,
     );
@@ -2019,7 +2038,7 @@ export class LemmyHttp extends LemmyController {
   /**
    * @summary Verify your email
    */
-  @Post("/account/auth/verify_email")
+  @Post("/account/auth/email/verify")
   @Tags("Account")
   async verifyEmail(
     @Body() form: VerifyEmail,
@@ -2027,7 +2046,7 @@ export class LemmyHttp extends LemmyController {
   ) {
     return this.wrapper<VerifyEmail, SuccessResponse>(
       HttpType.Post,
-      "/account/auth/verify_email",
+      "/account/auth/email/verify",
       form,
       options,
     );
@@ -2036,7 +2055,7 @@ export class LemmyHttp extends LemmyController {
   /**
    * @summary Resend a verification email.
    */
-  @Post("/account/auth/resend_verification_email")
+  @Post("/account/auth/email/resend_verification")
   @Tags("Account")
   async resendVerificationEmail(
     @Body() form: ResendVerificationEmail,
@@ -2044,7 +2063,7 @@ export class LemmyHttp extends LemmyController {
   ) {
     return this.wrapper<ResendVerificationEmail, SuccessResponse>(
       HttpType.Post,
-      "/account/auth/resend_verification_email",
+      "/account/auth/email/resend_verification",
       form,
       options,
     );
