@@ -6,5 +6,9 @@ import type { SensitiveString } from "./SensitiveString";
  */
 export type DeleteAccount = {
   password: SensitiveString;
+  /**
+   * A two-factor token, required if 2FA is enabled.
+   */
+  totp_2fa_token?: string;
   delete_content: boolean;
 };

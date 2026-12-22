@@ -19,6 +19,7 @@ export { BanPerson } from "./types/BanPerson";
 export { BlockCommunity } from "./types/BlockCommunity";
 export { BlockPerson } from "./types/BlockPerson";
 export { CaptchaResponse } from "./types/CaptchaResponse";
+export { ChangeEmail } from "./types/ChangeEmail";
 export { ChangePassword } from "./types/ChangePassword";
 export { ChangePasswordAfterReset } from "./types/ChangePasswordAfterReset";
 export { Comment } from "./types/Comment";
